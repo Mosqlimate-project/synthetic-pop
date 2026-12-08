@@ -1,0 +1,20 @@
+{
+  "0": "old/old/source/stats.py",
+  "1": "old/old/source/geobase.py",
+  "3": "numpy",
+  "4": "synthpop_br/__init__.py",
+  "5": "SpatialDatabaseManager",
+  "6": "aggregates.py",
+  "8": "individuals.py",
+  "9": "validate_population",
+  "10": "test_pipeline.py",
+  "11": "Input tables (CSV, separator `;`, sector codes normalized to strings)",
+  "12": "old/source/stats.py",
+  "13": "download.py",
+  "14": "pandas",
+  "15": "save_gpkg",
+  "16": "geopandas",
+  "17": "population_factory",
+  "18": "FetchData",
+  "19": "synthpop-br"
+}

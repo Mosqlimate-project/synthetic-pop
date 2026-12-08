@@ -1,286 +1,265 @@
-# Geração de Populações Sintéticas
+# synthpop-br — Geração de Populações Sintéticas / Synthetic Population Generator
 
-Este documento apresenta as fontes de dados utilizadas e as estruturas
-necessárias para a execução do algoritmo de geração de populações
-sintéticas desenvolvido neste trabalho.
+[PT-BR](#português) | [English](#english)
 
-## Fontes dos dados
+---
 
-Para o desenvolvimento do algoritmo, são utilizadas bases de dados
-provenientes do **IBGE**, organizadas em três grupos:
+## Português
 
--   [Agregados](#dados-agregados)
--   [Malhas](#malhas-dos-setores-censitários)
--   [CNEFE](#cnefe)
+Biblioteca Python para geração de populações sintéticas em nível de
+indivíduo e domicílio, a partir dos dados do **Censo 2022 do IBGE**:
+tabelas de agregados por setores censitários, malhas dos setores e o
+Cadastro Nacional de Endereços para Fins Estatísticos (**CNEFE**).
 
-### Dados agregados
+Este pacote é a continuação do código desenvolvido na dissertação
+(estado original: tag `diss_defense`), reorganizado como biblioteca
+instalável, com correções de corretude, grandes otimizações de desempenho
+e melhorias no algoritmo.
 
-Os dados agregados contêm informações para todos os municípios. Para sua
-utilização, é necessário realizar o download e a descompactação das
-seguintes tabelas:
+### Instalação
 
-  -----------------------------------------------------------------------------------------------
-  Dados                               Arquivo
-  ----------------------------------- -----------------------------------------------------------
-  Alfabetização                       `Agregados_por_setores_alfabetizacao_BR.zip`
-
-  Domicílios                          `Agregados_por_setores_caracteristicas_domicilio1_BR.zip`
-
-  Cor ou Raça                         `Agregados_por_setores_cor_ou_raca_BR.zip`
-
-  Demografia                          `Agregados_por_setores_demografia_BR.zip`
-  -----------------------------------------------------------------------------------------------
-
-Os arquivos estão disponíveis no [site de downloads de dados agregados
-do Censo
-2022](https://www.ibge.gov.br/estatisticas/downloads-estatisticas.html).
-
-> **Observação:** entre os dados agregados, somente a tabela de
-> **Demografia** passa por um tratamento prévio para resolver o
-> mascaramento de dados descrito na Seção 2.1.2.1 do trabalho.
-
-O tratamento é realizado recebe a tabela original. Como esse processamento é mais lento, ele deve
-ser realizado uma única vez antes da geração da população.
-
-Portanto, sempre que a tabela de **Demografia** for mencionada na
-execução do algoritmo, deve-se considerar a tabela resultante da tranformação(`completademografia.ipynb`).
-
-### Malhas dos setores censitários
-
-As malhas dos setores censitários são específicas para o município que
-será processado. Os dados estão disponíveis por estado ou para a união
-de todos os estados.
-
-Por questões de memória, o algoritmo foi desenvolvido utilizando a
-versão organizada por estado.
-
-Para a execução, deve ser utilizado o arquivo shapefile (`.shp`)
-referente ao estado em que se encontra o município desejado.
-
-Os arquivos devem estar organizados no seguinte diretório:
-
-``` text
-censo_2022/setores/shp/UF/
+```bash
+pip install .            # núcleo
+pip install .[worldpop]  # amostragem de domicílios por densidade (WorldPop)
 ```
 
-Os dados podem ser obtidos por meio da página de [downloads das malhas
-dos setores censitários do
-IBGE](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/).
+A saída padrão é um **GeoPackage** (sem dependências de sistema). Para
+persistir em **SpatiaLite**, instale a extensão separadamente
+(ex.: `apt install libsqlite3-mod-spatialite` ou
+`conda install -c conda-forge libspatialite`) ou defina a variável de
+ambiente `SPATIALITE_LIBRARY_PATH`.
 
-### CNEFE
+### Dados necessários
 
-Os dados do **CNEFE --- Cadastro Nacional de Endereços para Fins
-Estatísticos** apresentam um volume de dados ainda maior que as malhas,
-pois concentram os endereços catalogados.
+| Dado | Conteúdo | Origem |
+|---|---|---|
+| Agregados — Demografia | `Agregados_por_setores_demografia_BR.csv` | [Downloads de agregados do Censo 2022](https://www.ibge.gov.br/estatisticas/downloads-estatisticas.html) |
+| Agregados — Alfabetização | `Agregados_por_setores_alfabetizacao_BR.csv` | idem |
+| Agregados — Cor ou Raça | `Agregados_por_setores_cor_ou_raca_BR.csv` | idem |
+| Agregados — Domicílio | `Agregados_por_setores_caracteristicas_domicilio1_BR.csv` | idem |
+| Malha dos setores | `UF_setores_CD2022.shp` (por estado) | [Malhas territoriais do IBGE](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/) |
+| CNEFE | `<cod_municipio>_<MUNICIPIO>.csv` (por município) | [Censo Demográfico 2022](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html) |
 
-Por esse motivo, é utilizada a versão dos dados disponibilizada para
-download por município.
+Observações:
 
-Os arquivos devem estar no seguinte diretório:
+* A tabela de **Demografia** pode ser usada **crua** (com células mascaradas
+  `X`): a imputação com preservação de marginais é executada automaticamente
+  (a lógica do antigo `completademografia.ipynb`, agora em
+  `synthpop_br.imputation.complete_demografia`).
+* A biblioteca também expõe acesso à API **SIDRA** do IBGE
+  (`synthpop_br.data.download.get_sidra_table`) e o download do raster
+  WorldPop (`download_worldpop_raster`).
 
-``` text
-Censo_Demografico_2022/Arquivos_CNEFE/csv/Municipio/<Estado>/
-```
+### Uso
 
-Os dados podem ser obtidos na página do [Censo Demográfico 2022 do
-IBGE](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html).
+```python
+from synthpop_br import SyntheticPopulation, SynthConfig
 
-------------------------------------------------------------------------
-
-## Estrutura do algoritmo
-
-O algoritmo está disponível no repositório do projeto no GitHub e é
-composto por duas classes e uma função auxiliar utilizada no tratamento
-dos dados de Demografia.
-
-### `SyntheticPopulation`
-
-A classe principal do algoritmo é `SyntheticPopulation`.
-
-Ao ser inicializada, a classe recebe os quatro caminhos correspondentes
-às tabelas de dados agregados:
-
--   Demografia --- já tratada;
--   Alfabetização;
--   Cor ou Raça;
--   Domicílio.
-
-Exemplo:
-
-``` python
-from SymPop import SyntheticPopulation
-
-sympop = SyntheticPopulation(
-    agg_demografia=demografia,
-    agg_alfabetizacao=alfabetizacao,
-    agg_cor=cor_raca,
-    agg_domicilio=domicilio
-)
-```
-
-#### `generate_population`
-
-O método `generate_population` recebe:
-
--   o nome do município;
--   o caminho da malha referente ao estado;
--   o caminho dos dados do CNEFE.
-
-Esse método é responsável por carregar os dados e orquestrar as etapas
-internas da geração da população sintética.
-
-Internamente, são utilizados os métodos:
-
--   `_get_individuos`
--   `_get_domicilios`
--   `_get_conexao`
-
-Esses métodos sintetizam as etapas descritas na metodologia.
-
-Ao final da execução, as entidades geradas permanecem disponíveis na
-memória da classe.
-
-#### `save_population`
-
-O método `save_population` permite persistir a população gerada em um
-banco **SpatiaLite**.
-
-O método recebe:
-
--   o nome do banco de dados;
--   o parâmetro `new_database`, que indica se o banco será criado ou se
-    já existem dados prévios.
-
-Exemplo:
-
-``` python
-sympop.save_population(banco, new_database=True)
-```
-
-------------------------------------------------------------------------
-
-## `SpatialDatabaseManager`
-
-A classe `SpatialDatabaseManager` é responsável pelo gerenciamento do
-banco espacial SQLite utilizado para armazenar os dados gerados.
-
-Para sua utilização, é necessária a instalação da extensão
-**SpatiaLite**.
-
-No ambiente Windows, devido às particularidades de instalação da
-extensão, foi utilizado diretamente no código o caminho para o
-executável:
-
-``` text
-mod_spatialite.dll
-```
-
-Esse caminho precisa ser ajustado para a localização correspondente na
-máquina em que o algoritmo for executado.
-
-A classe recebe o caminho do banco de dados durante sua inicialização.
-
-### Principais métodos
-
-  Método                  Função
-  ----------------------- ----------------------------------------------
-  `create_database`       Criação de novos bancos de dados
-  `create_tables`         Criação das tabelas
-  `validate_database`     Validação de bancos existentes
-  `check_tables`          Verificação da estrutura das tabelas
-  `insert_domicilios`     Inserção dos domicílios gerados
-  `insert_individuos`     Inserção dos indivíduos gerados
-  `delete_uf_municipio`   Exclusão dos dados de um estado ou município
-
-O método `delete_uf_municipio` não está diretamente ligado à classe
-principal, mas aproveita a estrutura de cascata entre as tabelas para
-simplificar a exclusão dos dados de um estado ou município da base.
-
-------------------------------------------------------------------------
-
-## Exemplo de execução
-
-O código a seguir apresenta um exemplo de geração da população sintética
-para o município de **Oiapoque, no Amapá**:
-
-``` python
-from SymPop import SyntheticPopulation
-
-domicilio = 'Agregados_por_setores_caracteristicas_domicilio1_BR.csv'
-demografia = 'Agregados_por_setores_demografia_BR_preenchido.csv'
-alfabetizacao = 'Agregados_por_setores_alfabetizacao_BR.csv'
-cor_raca = 'Agregados_por_setores_cor_ou_raca_BR.csv'
-
-malha = 'AP_setores_CD2022.shp'
-cnefe = '1600501_OIAPOQUE.csv'
-municipio = 'Oiapoque'
-banco = 'oiapoque.db'
-
-sympop = SyntheticPopulation(
-    agg_demografia=demografia,
-    agg_alfabetizacao=alfabetizacao,
-    agg_cor=cor_raca,
-    agg_domicilio=domicilio
+config = SynthConfig(
+    seed=97,                    # mesma semente => mesma população
+    age_profile="declining",    # distribuição de idades dentro das faixas
+    family_matching=True,       # crianças alocadas em domicílios com adultos
+    reconcile_population=True,  # nenhuma pessoa é descartada
+    # dwelling_placement="worldpop",
+    # worldpop_raster="cache/bra_ppp_2020_1km.tif",
 )
 
-sympop.generate_population(municipio, malha, cnefe)
+pop = SyntheticPopulation(
+    agg_demografia="Agregados_por_setores_demografia_BR.csv",      # crua ou tratada
+    agg_alfabetizacao="Agregados_por_setores_alfabetizacao_BR.csv",
+    agg_cor="Agregados_por_setores_cor_ou_raca_BR.csv",
+    agg_domicilio="Agregados_por_setores_caracteristicas_domicilio1_BR.csv",
+    config=config,
+)
 
-sympop.save_population(banco, new_database=True)
+pop.generate_population("Oiapoque", "AP_setores_CD2022.shp", "1600501_OIAPOQUE.csv")
+
+relatorio = pop.validate()   # marginais sexo×idade exatas por setor, etc.
+print(relatorio)
+
+pop.save_population("oiapoque.gpkg")                 # GeoPackage (domicilios + individuos)
+pop.save_population("oiapoque.db", format="spatialite", new_database=True)
 ```
 
-### Execução para múltiplos municípios
+### Visualização
 
-Para gerar populações sintéticas para mais de um município, os comandos
-de geração e persistência podem ser executados recursivamente.
-
-Na **primeira execução**, o parâmetro deve ser:
-
-``` python
-new_database=True
+```python
+pop.save_population("oiapoque.html")    # mapa interativo (arquivo único, abre no navegador)
+pop.save_population("oiapoque.geojson") # par GeoJSON (domicilios + individuos como pontos)
 ```
 
-Nas execuções seguintes, quando o banco já possuir dados previamente
-inseridos, deve ser utilizado:
+* O **HTML** é autossuficiente (Leaflet via CDN): domicílios coloridos por
+  tipo, indivíduos por sexo, com popups, controle de camadas e amostragem
+  automática para populações grandes (`max_persons`/`max_dwellings`).
+* O **GeoPackage** abre diretamente no **QGIS** (camada espacial `domicilios`
+  + tabela `individuos`); os **GeoJSON** também carregam no QGIS, uMap,
+  kepler.gl e afins — indivíduos são exportados como pontos na posição do seu
+  domicílio.
 
-``` python
-new_database=False
+Para múltiplos municípios, chame `generate_population` e `save_population`
+em sequência (com `new_database=False` no SpatiaLite a partir do segundo).
+Cada município gera IDs independentes; use `joblib`/`multiprocessing` para
+paralelizar entre municípios.
+
+### O que mudou em relação à dissertação
+
+**Corretude**
+
+* Correção do bug de *perda silenciosa de população*: pessoas sem domicílio
+  eram descartadas (`dropna`); agora a alocação é reconciliada e qualquer
+  resíduo é reportado (`ValidationReport`).
+* Correções em `SDM.py`: comparação de versão sem efeito, caminho de DLL
+  fixado no Windows, `input()` bloqueante, `check_tables` com tipo de retorno
+  inconsistente.
+* Correção de `define_geo_points` (recursão infinita em polígonos pequenos,
+  variável morta) e do import removido no Shapely 2 (`shapely.vectorized`).
+* Códigos de setor tratados como *strings* normalizadas em todo o pipeline
+  (o código antigo convertia para `int` e fatiava caracteres finais).
+* Reprodutibilidade com `numpy.random.Generator` + `SeedSequence` por etapa
+  (o código antigo usava a semente global).
+
+**Desempenho**
+
+| Ponte quente (código antigo) | Estratégia nova |
+|---|---|
+| Varredura booleana da tabela de pessoas por setor (O(setores×pessoas)) | expansão `np.repeat` + índices de grupo pré-computados |
+| `apply` linha a linha para ponto-em-polígono (CNEFE) | `shapely.contains_xy` / `STRtree` vetorizados |
+| CNEFE re-varrido 4–5× por setor | agrupado por setor **uma** vez |
+| `UPDATE` de geometria linha a linha no SpatiaLite | `executemany` em transação única |
+| CSVs nacionais inteiros em memória | carregamento alinhado à malha por código de setor |
+
+Resultado medido: município sintético com **2.000 setores e 242 mil pessoas**
+gerado, validado e exportado em poucos segundos (o código da dissertação
+levava minutos-horas para o mesmo volume, por causa das varreduras
+O(setores×pessoas)).
+
+**Melhorias no algoritmo**
+
+1. **Imputação com preservação de marginais** para células mascaradas (`X`)
+   em todas as tabelas (antes: substituições ad-hoc `X→1/2` dispersas).
+2. **Idades dentro da faixa** com pesos decrescentes (pirâmide etária realista;
+   mantém a cauda exponencial do 80+ do código original).
+3. **Acoplamento domicílio–pessoas**: crianças preferem domicílios com
+   morador primário em idade típica de pais (25–59); pontos de extensão para
+   modelos hierárquicos/IPU com microrreferências nacionais.
+4. **Validação integrada**: contagens sexo×idade por setor idênticas ao censo,
+   totais de domicílios por tipo, distância de variação total (TVD) da
+   pirâmide etária — tudo num `ValidationReport`.
+5. **Posicionamento espacial** opcional por densidade populacional (WorldPop)
+   em vez de uniforme no polígono.
+
+### Compatibilidade
+
+Os módulos antigos continuam funcionando como *shims*:
+`from SymPop import SyntheticPopulation` e
+`from SDM import SpatialDatabaseManager` importam do novo pacote.
+
+### Desenvolvimento
+
+```bash
+pip install -e .[dev]
+pytest            # suíte completa, sem necessidade de dados do IBGE
+ruff check .
+graphify update . # reconstrói o grafo de conhecimento (graphify-out/)
 ```
 
-Dessa forma, novos municípios podem ser adicionados ao banco existente
-sem criar um novo banco a cada execução.
+#### Skill para agentes
 
-------------------------------------------------------------------------
+`skills/synthpop-br/` contém uma *skill* no formato padrão (`SKILL.md` +
+referências) para que agentes de código saibam usar a biblioteca: fluxo
+completo, parâmetros de configuração, esquemas de dados e de saída, checklist
+de validação e soluções para problemas comuns. Aponte seu agente para essa
+pasta ou instale-a na plataforma que preferir.
 
-## Estrutura dos dados utilizados
+---
 
-De forma resumida, a execução do algoritmo depende dos seguintes
-componentes:
+## English
 
-``` text
-Dados agregados
-├── Demografia
-├── Alfabetização
-├── Cor ou Raça
-└── Domicílio
+A Python library for individual- and household-level **synthetic population
+generation for Brazil**, built on **IBGE Census 2022** data: census-tract
+aggregate tables, tract meshes and the CNEFE address register.
 
-Dados específicos do município
-├── Malha dos setores censitários
-└── CNEFE
+Continuation of the MSc dissertation code (original state preserved at tag
+`diss_defense`), rebuilt as an installable package with correctness fixes,
+major performance optimizations and algorithm improvements.
 
-Algoritmo
-├── SyntheticPopulation
-│   ├── _get_individuos
-│   ├── _get_domicilios
-│   ├── _get_conexao
-│   ├── generate_population
-│   └── save_population
-│
-└── SpatialDatabaseManager
-    ├── create_database
-    ├── create_tables
-    ├── validate_database
-    ├── check_tables
-    ├── insert_domicilios
-    ├── insert_individuos
-    └── delete_uf_municipio
+### Install
+
+```bash
+pip install .            # core
+pip install .[worldpop]  # WorldPop density-weighted dwelling placement
 ```
+
+Default output is a self-contained **GeoPackage** (no system dependencies).
+For **SpatiaLite** output install the extension separately (e.g.
+`apt install libsqlite3-mod-spatialite`, `conda install -c conda-forge
+libspatialite`) or point `SPATIALITE_LIBRARY_PATH` at it.
+
+### Required data
+
+| Data | File | Source |
+|---|---|---|
+| Aggregates — Demografia | `Agregados_por_setores_demografia_BR.csv` | [Census 2022 aggregates](https://www.ibge.gov.br/estatisticas/downloads-estatisticas.html) |
+| Aggregates — Alfabetização | `Agregados_por_setores_alfabetizacao_BR.csv` | same |
+| Aggregates — Cor ou Raça | `Agregados_por_setores_cor_ou_raca_BR.csv` | same |
+| Aggregates — Domicílio | `Agregados_por_setores_caracteristicas_domicilio1_BR.csv` | same |
+| Tract mesh | `UF_setores_CD2022.shp` (one per state) | [IBGE territorial meshes](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/) |
+| CNEFE | `<municipality_code>_<NAME>.csv` | [Census 2022 downloads](https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html) |
+
+The **Demografia** table can be used *raw* (with masked `X` cells): marginals
+-preserving imputation runs automatically.
+
+### Quickstart
+
+```python
+from synthpop_br import SyntheticPopulation, SynthConfig
+
+pop = SyntheticPopulation(
+    agg_demografia="Agregados_por_setores_demografia_BR.csv",
+    agg_alfabetizacao="Agregados_por_setores_alfabetizacao_BR.csv",
+    agg_cor="Agregados_por_setores_cor_ou_raca_BR.csv",
+    agg_domicilio="Agregados_por_setores_caracteristicas_domicilio1_BR.csv",
+    config=SynthConfig(seed=97),
+)
+pop.generate_population("Oiapoque", "AP_setores_CD2022.shp", "1600501_OIAPOQUE.csv")
+print(pop.validate())
+pop.save_population("oiapoque.gpkg")   # or format="parquet" / "geojson" / "html" / "spatialite"
+```
+
+### Visualisation
+
+```python
+pop.save_population("oiapoque.html")    # self-contained interactive map (opens in a browser)
+pop.save_population("oiapoque.geojson") # GeoJSON pair (dwellings + persons as points)
+```
+
+* The **HTML** is a single file (Leaflet via CDN): dwellings coloured by type,
+  persons by sex, with popups, layer control and automatic sampling for large
+  populations (`max_persons` / `max_dwellings`).
+* The **GeoPackage** opens directly in **QGIS** (spatial `domicilios` layer +
+  `individuos` attribute table); the **GeoJSON** files also load into QGIS,
+  uMap, kepler.gl etc. — persons are exported as points at their dwelling's
+  location.
+
+Outputs: `pop.domicilios` (GeoDataFrame of dwellings), `pop.individuos`
+(DataFrame of persons), `pop.validate()` (census-consistency report).
+
+### What changed since the dissertation
+
+* **Correctness**: no more silent population loss (household assignment is
+  reconciled and reported); fixed no-op version check, hard-coded DLL path,
+  blocking `input()`, infinite recursion in point sampling, removed
+  `shapely.vectorized` import, int round-trips on sector codes; reproducible
+  per-stage RNG instead of a global seed.
+* **Performance**: vectorized person expansion and attribute assignment,
+  vectorized point-in-polygon, one-pass CNEFE sector grouping, single
+  transaction SpatiaLite inserts, mesh-aligned aggregate loading.
+* **Algorithm**: marginals-preserving imputation for masked cells, declining
+  within-band age profiles, family-matching for children, integrated
+  statistical validation (exact sex×age marginals per tract, dwelling totals,
+  TVD), optional WorldPop density-weighted dwelling placement.
+* **Compatibility**: `SymPop`/`SDM` import shims keep legacy notebooks working.
+
+### License
+
+MIT — see [LICENSE](LICENSE).
