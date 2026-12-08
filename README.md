@@ -10,6 +10,24 @@
 
 ---
 
+## Exemplos visuais / Visual examples
+
+![Domicílios sintéticos em Oiapoque (AP)](docs/images/synthetic_dwellings_oiapoque.png)
+
+![Indivíduos sintéticos em Oiapoque (AP)](docs/images/synthetic_persons_oiapoque.png)
+
+*Exemplo ilustrativo: população sintética sobre as malhas censitárias reais de
+Oiapoque (AP). Geometria © IBGE (CD2022); base cartográfica Esri World Light
+Gray (© Esri, HERE, Garmin, FAO, NOAA, USGS); pessoas, domicílios e atributos
+são sintéticos (dados fictícios). Reproduza com `scripts/make_screenshots.py`.*
+
+*Illustrative example: synthetic population over the real census-tract mesh of
+Oiapoque (AP). Geometry © IBGE (CD2022); basemap Esri World Light Gray
+(© Esri, HERE, Garmin, FAO, NOAA, USGS); persons, dwellings and attributes are
+synthetic (fictional data). Reproduce with `scripts/make_screenshots.py`.*
+
+---
+
 ## Português
 
 Biblioteca Python para geração de populações sintéticas em nível de
