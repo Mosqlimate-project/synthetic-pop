@@ -1,5 +1,11 @@
 # synthpop-br — Geração de Populações Sintéticas / Synthetic Population Generator
 
+[![CI](https://github.com/Mosqlimate-project/synthetic-pop/actions/workflows/ci.yml/badge.svg)](https://github.com/Mosqlimate-project/synthetic-pop/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/synthpop-br)](https://pypi.org/project/synthpop-br/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 [PT-BR](#português) | [English](#english)
 
 ---
