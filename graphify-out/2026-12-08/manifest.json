@@ -1,0 +1,50 @@
+{
+  "SDM.py": {
+    "mtime": 1796670310.7333984,
+    "seen": 1796727244.6297183,
+    "ast_hash": "1a2c6572585a210aa93d7e7458875f1d",
+    "semantic_hash": "1a2c6572585a210aa93d7e7458875f1d"
+  },
+  "SymPop.py": {
+    "mtime": 1796670310.7333984,
+    "seen": 1796727244.629726,
+    "ast_hash": "3ea1075bbdd9f3184c396f9be883b6e3",
+    "semantic_hash": "3ea1075bbdd9f3184c396f9be883b6e3"
+  },
+  "old/old/source/geobase.py": {
+    "mtime": 1796670310.7721837,
+    "seen": 1796727244.6297293,
+    "ast_hash": "2fe3f53be3af86fe36a974afca7ba83c",
+    "semantic_hash": "2fe3f53be3af86fe36a974afca7ba83c"
+  },
+  "old/old/source/stats.py": {
+    "mtime": 1796670310.7721837,
+    "seen": 1796727244.6297324,
+    "ast_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f",
+    "semantic_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f"
+  },
+  "old/source/geobase.py": {
+    "mtime": 1796670310.9361856,
+    "seen": 1796727244.629735,
+    "ast_hash": "2fe3f53be3af86fe36a974afca7ba83c",
+    "semantic_hash": "2fe3f53be3af86fe36a974afca7ba83c"
+  },
+  "old/source/stats.py": {
+    "mtime": 1796670310.9371855,
+    "seen": 1796727244.6297374,
+    "ast_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f",
+    "semantic_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f"
+  },
+  "README.md": {
+    "mtime": 1796670310.7333984,
+    "seen": 1796727244.6297402,
+    "ast_hash": "08d53a3c72d8fc55def75bc6c3e227cd",
+    "semantic_hash": "08d53a3c72d8fc55def75bc6c3e227cd"
+  },
+  "old/README.md": {
+    "mtime": 1796670310.7341833,
+    "seen": 1796727244.6297426,
+    "ast_hash": "425676735d40fa1f8f408954f7f4dd48",
+    "semantic_hash": "425676735d40fa1f8f408954f7f4dd48"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "SDM.py": {
+    "mtime": 1796728812.176414,
+    "seen": 1796730949.5234761,
+    "ast_hash": "ee01449977fee5f474128cc692ac7b86",
+    "semantic_hash": ""
+  },
+  "SymPop.py": {
+    "mtime": 1796729807.6601067,
+    "seen": 1796730949.5234818,
+    "ast_hash": "5e6e0a3528ff6b26834695b5facbcd7e",
+    "semantic_hash": ""
+  },
+  "old/old/source/geobase.py": {
+    "mtime": 1796670310.7721837,
+    "seen": 1796727244.6297293,
+    "ast_hash": "2fe3f53be3af86fe36a974afca7ba83c",
+    "semantic_hash": "2fe3f53be3af86fe36a974afca7ba83c"
+  },
+  "old/old/source/stats.py": {
+    "mtime": 1796670310.7721837,
+    "seen": 1796727244.6297324,
+    "ast_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f",
+    "semantic_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f"
+  },
+  "old/source/geobase.py": {
+    "mtime": 1796670310.9361856,
+    "seen": 1796727244.629735,
+    "ast_hash": "2fe3f53be3af86fe36a974afca7ba83c",
+    "semantic_hash": "2fe3f53be3af86fe36a974afca7ba83c"
+  },
+  "old/source/stats.py": {
+    "mtime": 1796670310.9371855,
+    "seen": 1796727244.6297374,
+    "ast_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f",
+    "semantic_hash": "f253dbe24514a4ad3d3cac7a3aa2a36f"
+  },
+  "README.md": {
+    "mtime": 1796730942.873847,
+    "seen": 1796730949.5235527,
+    "ast_hash": "e860f1a1dc068edf614faf5a11c79d94",
+    "semantic_hash": ""
+  },
+  "old/README.md": {
+    "mtime": 1796670310.7341833,
+    "seen": 1796727244.6297426,
+    "ast_hash": "425676735d40fa1f8f408954f7f4dd48",
+    "semantic_hash": "425676735d40fa1f8f408954f7f4dd48"
+  },
+  "pyproject.toml": {
+    "mtime": 1796728716.5864253,
+    "seen": 1796730949.5234926,
+    "ast_hash": "c82e4f740c4fa46e7a9e786a1522969b",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/__init__.py": {
+    "mtime": 1796730790.690089,
+    "seen": 1796730949.5234954,
+    "ast_hash": "9c4e2ef02b53e8eaf409e8354550b8a1",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/codes.py": {
+    "mtime": 1796729526.883783,
+    "seen": 1796730949.5234983,
+    "ast_hash": "112e08c6aad572640bef19558d1d19be",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/config.py": {
+    "mtime": 1796729830.0481012,
+    "seen": 1796730949.5235012,
+    "ast_hash": "f3707e79f479015183c7eefe9a35dac3",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/data/__init__.py": {
+    "mtime": 1796729807.6601067,
+    "seen": 1796730949.5235033,
+    "ast_hash": "1c2eac9b8cdcaaa2bde62420b71a7a4a",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/data/aggregates.py": {
+    "mtime": 1796729807.6611066,
+    "seen": 1796730949.5235062,
+    "ast_hash": "eb460b2e0ecfd094a3f34af5647012c0",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/data/cnefe.py": {
+    "mtime": 1796730100.608426,
+    "seen": 1796730949.5235085,
+    "ast_hash": "66588d223631c26ef0084c2aee4981d0",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/data/download.py": {
+    "mtime": 1796728812.175414,
+    "seen": 1796730949.5235107,
+    "ast_hash": "37b03487b385b626c4582f7457390989",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/data/mesh.py": {
+    "mtime": 1796728080.8146443,
+    "seen": 1796730949.523513,
+    "ast_hash": "e4cb3cfe20ee4182fd25c79d81eb3e70",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/geometry.py": {
+    "mtime": 1796729824.210102,
+    "seen": 1796730949.5235157,
+    "ast_hash": "3c8c0f8c252391b87699b306a639d781",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/households.py": {
+    "mtime": 1796730704.660678,
+    "seen": 1796730949.5235178,
+    "ast_hash": "1c279a55dc12c37b958b18fe5eb1e36d",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/imputation.py": {
+    "mtime": 1796729843.9551346,
+    "seen": 1796730949.52352,
+    "ast_hash": "f7b2ddf78fb65ab6f5f512b98a13110d",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/individuals.py": {
+    "mtime": 1796729843.9549189,
+    "seen": 1796730949.5235224,
+    "ast_hash": "a7fe844ea5cf19de66ffe9d9d46c075c",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/io/__init__.py": {
+    "mtime": 1796730790.692089,
+    "seen": 1796730949.5235245,
+    "ast_hash": "218741f6f65c46567bd01d324f3227d8",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/io/formats.py": {
+    "mtime": 1796728716.5864253,
+    "seen": 1796730949.5235276,
+    "ast_hash": "a07d430e03b5edf64292d40061332d64",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/io/spatialite.py": {
+    "mtime": 1796729807.6611066,
+    "seen": 1796730949.52353,
+    "ast_hash": "6a0ea7e6e7be0255ae1ad3808e8a9533",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/io/viz.py": {
+    "mtime": 1796730846.1983614,
+    "seen": 1796730949.5235329,
+    "ast_hash": "455c816c212a79040d1da784da188c74",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/population.py": {
+    "mtime": 1796730858.9164245,
+    "seen": 1796730949.5235353,
+    "ast_hash": "e61610f0123c0626853b09c8514e7994",
+    "semantic_hash": ""
+  },
+  "src/synthpop_br/validation.py": {
+    "mtime": 1796730243.0938165,
+    "seen": 1796730949.5235376,
+    "ast_hash": "31b468ad63bb7328d25ce1bd9565d777",
+    "semantic_hash": ""
+  },
+  "tests/conftest.py": {
+    "mtime": 1796729807.6611066,
+    "seen": 1796730949.5235405,
+    "ast_hash": "c493a8297fba7a740e62445317284269",
+    "semantic_hash": ""
+  },
+  "tests/test_geometry_units.py": {
+    "mtime": 1796729807.6611066,
+    "seen": 1796730949.523543,
+    "ast_hash": "c1d6d2b417bc92b6906a00074d940477",
+    "semantic_hash": ""
+  },
+  "tests/test_io.py": {
+    "mtime": 1796729204.769689,
+    "seen": 1796730949.5235455,
+    "ast_hash": "b61eddf69dd90edc7c32c9bcb1603cce",
+    "semantic_hash": ""
+  },
+  "tests/test_pipeline.py": {
+    "mtime": 1796729843.9552941,
+    "seen": 1796730949.523548,
+    "ast_hash": "9134dda1fe281b1286ce79fe5a607bdc",
+    "semantic_hash": ""
+  },
+  "tests/test_viz.py": {
+    "mtime": 1796730858.9154243,
+    "seen": 1796730949.5235505,
+    "ast_hash": "11baa6e03f4c06d163000ad96278aca4",
+    "semantic_hash": ""
+  },
+  "skills/synthpop-br/SKILL.md": {
+    "mtime": 1796730914.487703,
+    "seen": 1796730949.5235572,
+    "ast_hash": "c8e5ffa7c5f18845de4ae7f7edc44372",
+    "semantic_hash": ""
+  },
+  "skills/synthpop-br/references/api.md": {
+    "mtime": 1796730928.4307735,
+    "seen": 1796730949.5235593,
+    "ast_hash": "cde43dbbb5db6abe98d815fdfcc75746",
+    "semantic_hash": ""
+  },
+  "skills/synthpop-br/references/data-schema.md": {
+    "mtime": 1796730928.4307735,
+    "seen": 1796730949.5235624,
+    "ast_hash": "99add8ac857b9f41660644dadd37e400",
+    "semantic_hash": ""
+  }
+}

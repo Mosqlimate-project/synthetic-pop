@@ -1,0 +1,305 @@
+{
+  "communities": {
+    "0": [
+      "json",
+      "old_old_source_stats",
+      "old_old_source_stats_get_sidra_table",
+      "old_old_source_stats_list_agregados",
+      "old_old_source_stats_lista_periodos",
+      "old_old_source_stats_localidades_por_agregado",
+      "old_old_source_stats_metadados",
+      "old_old_source_stats_rationale_1",
+      "old_old_source_stats_rationale_108",
+      "old_old_source_stats_rationale_125",
+      "old_old_source_stats_rationale_142",
+      "old_old_source_stats_rationale_158",
+      "old_old_source_stats_rationale_25",
+      "old_source_stats",
+      "old_source_stats_fetchdata",
+      "old_source_stats_fetchdata_fetch_json",
+      "old_source_stats_fetchdata_init",
+      "old_source_stats_fetchdata_to_dataframe",
+      "old_source_stats_get_sidra_table",
+      "old_source_stats_list_agregados",
+      "old_source_stats_lista_periodos",
+      "old_source_stats_localidades_por_agregado",
+      "old_source_stats_metadados",
+      "old_source_stats_rationale_1",
+      "old_source_stats_rationale_108",
+      "old_source_stats_rationale_125",
+      "old_source_stats_rationale_142",
+      "old_source_stats_rationale_158",
+      "old_source_stats_rationale_172",
+      "old_source_stats_rationale_25",
+      "pandas",
+      "requests",
+      "urllib_error"
+    ],
+    "1": [
+      "colorcet",
+      "dask",
+      "datashader",
+      "geobr",
+      "georasters",
+      "lzma",
+      "multiprocessing",
+      "old_old_source_geobase",
+      "old_old_source_geobase_contains",
+      "old_old_source_geobase_get_full_pop_raster",
+      "old_old_source_geobase_get_population",
+      "old_old_source_geobase_rationale_1",
+      "old_old_source_geobase_sample_random_people",
+      "old_source_geobase",
+      "old_source_geobase_contains",
+      "old_source_geobase_get_full_pop_raster",
+      "old_source_geobase_get_population",
+      "old_source_geobase_rationale_1",
+      "old_source_geobase_sample_random_people",
+      "os",
+      "shapely",
+      "tarfile",
+      "tempfile",
+      "wget"
+    ],
+    "2": [
+      "old_readme_synthetic_pop",
+      "readme_check_tables",
+      "readme_cnefe",
+      "readme_completademografia_ipynb",
+      "readme_create_database",
+      "readme_create_tables",
+      "readme_dados_agregados",
+      "readme_delete_uf_municipio",
+      "readme_generate_population",
+      "readme_get_conexao",
+      "readme_get_domicilios",
+      "readme_get_individuos",
+      "readme_ibge",
+      "readme_insert_domicilios",
+      "readme_insert_individuos",
+      "readme_malhas_setores",
+      "readme_mod_spatialite_dll",
+      "readme_save_population",
+      "readme_spatialdatabasemanager",
+      "readme_spatialite",
+      "readme_sympop",
+      "readme_syntheticpopulation",
+      "readme_validate_database"
+    ],
+    "3": [
+      "sdm_rationale_102",
+      "sdm_rationale_123",
+      "sdm_rationale_211",
+      "sdm_rationale_316",
+      "sdm_rationale_62",
+      "sdm_rationale_75",
+      "sdm_rationale_8",
+      "sdm_rationale_85",
+      "sdm_rationale_91",
+      "sdm_spatialdatabasemanager",
+      "sdm_spatialdatabasemanager_check_tables",
+      "sdm_spatialdatabasemanager_close",
+      "sdm_spatialdatabasemanager_connect",
+      "sdm_spatialdatabasemanager_create_database",
+      "sdm_spatialdatabasemanager_create_tables",
+      "sdm_spatialdatabasemanager_delete_uf_municipio",
+      "sdm_spatialdatabasemanager_init",
+      "sdm_spatialdatabasemanager_insert_domicilios",
+      "sdm_spatialdatabasemanager_insert_individuos",
+      "sdm_spatialdatabasemanager_validate_database",
+      "sympop_syntheticpopulation_save_population"
+    ],
+    "4": [
+      "geopandas",
+      "numpy",
+      "sdm",
+      "shapely_geometry",
+      "shapely_vectorized",
+      "sqlite3",
+      "sympop",
+      "sympop_define_geo_points",
+      "sympop_get_age",
+      "sympop_syntheticpopulation",
+      "sympop_syntheticpopulation_generate_population",
+      "sympop_syntheticpopulation_get_conexao",
+      "sympop_syntheticpopulation_get_domicilios",
+      "sympop_syntheticpopulation_get_individuos",
+      "sympop_syntheticpopulation_get_individuos_get_list_age_race",
+      "sympop_syntheticpopulation_init",
+      "sys",
+      "tqdm"
+    ],
+    "5": [
+      "old_old_source_geobase_geobase",
+      "old_old_source_geobase_geobase_demographics",
+      "old_old_source_geobase_geobase_generate_populations",
+      "old_old_source_geobase_geobase_help_fetch_map",
+      "old_old_source_geobase_geobase_init",
+      "old_old_source_geobase_geobase_map",
+      "old_old_source_geobase_geobase_persist",
+      "old_old_source_geobase_geobase_plot_pop",
+      "old_old_source_geobase_geobase_plot_synthetic_pop",
+      "old_old_source_geobase_geobase_str",
+      "old_old_source_geobase_rationale_113",
+      "old_old_source_geobase_rationale_120",
+      "old_old_source_geobase_rationale_136",
+      "old_old_source_geobase_rationale_49",
+      "old_old_source_geobase_rationale_54",
+      "old_old_source_geobase_rationale_96"
+    ],
+    "6": [
+      "old_source_geobase_geobase",
+      "old_source_geobase_geobase_demographics",
+      "old_source_geobase_geobase_generate_populations",
+      "old_source_geobase_geobase_help_fetch_map",
+      "old_source_geobase_geobase_init",
+      "old_source_geobase_geobase_map",
+      "old_source_geobase_geobase_persist",
+      "old_source_geobase_geobase_plot_pop",
+      "old_source_geobase_geobase_plot_synthetic_pop",
+      "old_source_geobase_geobase_str",
+      "old_source_geobase_rationale_113",
+      "old_source_geobase_rationale_120",
+      "old_source_geobase_rationale_136",
+      "old_source_geobase_rationale_49",
+      "old_source_geobase_rationale_54",
+      "old_source_geobase_rationale_96"
+    ],
+    "7": [
+      "old_old_source_stats_fetchdata",
+      "old_old_source_stats_fetchdata_fetch_json",
+      "old_old_source_stats_fetchdata_init",
+      "old_old_source_stats_fetchdata_to_dataframe",
+      "old_old_source_stats_rationale_172"
+    ]
+  },
+  "cohesion": {
+    "0": 0.09090909090909091,
+    "1": 0.15217391304347827,
+    "2": 0.11067193675889328,
+    "3": 0.1619047619047619,
+    "4": 0.1503267973856209,
+    "5": 0.15833333333333333,
+    "6": 0.15833333333333333,
+    "7": 0.5
+  },
+  "gods": [
+    {
+      "id": "sdm_spatialdatabasemanager",
+      "label": "SpatialDatabaseManager",
+      "degree": 15
+    },
+    {
+      "id": "old_old_source_geobase_geobase",
+      "label": "GeoBase",
+      "degree": 11
+    },
+    {
+      "id": "old_source_geobase_geobase",
+      "label": "GeoBase",
+      "degree": 11
+    },
+    {
+      "id": "readme_spatialdatabasemanager",
+      "label": "SpatialDatabaseManager",
+      "degree": 10
+    },
+    {
+      "id": "sympop_syntheticpopulation",
+      "label": "SyntheticPopulation",
+      "degree": 8
+    },
+    {
+      "id": "readme_generate_population",
+      "label": "SyntheticPopulation.generate_population",
+      "degree": 6
+    },
+    {
+      "id": "old_source_stats_fetchdata",
+      "label": "FetchData",
+      "degree": 5
+    },
+    {
+      "id": "old_old_source_stats_fetchdata",
+      "label": "FetchData",
+      "degree": 5
+    },
+    {
+      "id": "old_old_source_geobase_get_full_pop_raster",
+      "label": "get_full_pop_raster()",
+      "degree": 5
+    },
+    {
+      "id": "old_source_geobase_get_full_pop_raster",
+      "label": "get_full_pop_raster()",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "synthetic-pop Library",
+      "target": "SyntheticPopulation",
+      "source_files": [
+        "old/README.md",
+        "README.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "semantically_similar_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories; semantically similar concepts with no structural link; peripheral node `synthetic-pop Library` unexpectedly reaches hub `SyntheticPopulation`"
+    },
+    {
+      "source": "synthetic-pop Library",
+      "target": "IBGE",
+      "source_files": [
+        "old/README.md",
+        "README.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    },
+    {
+      "source": "SyntheticPopulation",
+      "target": "SpatialDatabaseManager",
+      "source_files": [
+        "SymPop.py",
+        "SDM.py"
+      ],
+      "confidence": "INFERRED",
+      "relation": "uses",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `SpatialDatabaseManager` connect `SpatialDatabaseManager` to `SymPop.py`?",
+      "why": "High betweenness centrality (0.190) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `SpatialDatabaseManager.check_tables`, `completademografia.ipynb`, `SpatialDatabaseManager.create_database` to the rest of the system?",
+      "why": "8 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `old/old/source/stats.py` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `GeoBase` connect `GeoBase` to `old/old/source/geobase.py`?",
+      "why": "High betweenness centrality (0.127) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `SpatialDatabaseManager` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11067193675889328 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `GeoBase` connect `GeoBase` to `old/old/source/geobase.py`?",
+      "why": "High betweenness centrality (0.127) - this node is a cross-community bridge."
+    }
+  ]
+}
